@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2K26</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Background video */
+        #background-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            z-index: 1;
+            filter: brightness(0.7);
+        }
+
+        /* Overlay for better text visibility */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(25, 0, 51, 0.9));
+            z-index: 2;
+        }
+
+        /* Start screen */
+        .start-screen {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        .start-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 6rem;
+            color: #FFD700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        }
+
+        .instruction {
+            font-size: 1.8rem;
+            max-width: 800px;
+            margin: 30px auto;
+            line-height: 1.6;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #FFD700;
+        }
+
+        .key-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+            background: rgba(255, 215, 0, 0.2);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 2px dashed #FFD700;
+        }
+
+        .space-key {
+            background: linear-gradient(to bottom, #333, #000);
+            color: #FFD700;
+            padding: 10px 25px;
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .countdown-screen {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1s, transform 1s;
+        }
+
+        .countdown-screen.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Title styling */
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: #FFD700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            animation: pulse 2s infinite alternate;
+        }
+
+        .year {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            background: linear-gradient(to right, #FFD700, #FF4500, #FF1493, #00CED1, #FFD700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shimmer 3s infinite linear, float 6s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        /* Countdown timer */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 120px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .countdown-item.active {
+            animation: bounce 1s infinite alternate;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .countdown-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+        }
+
+        .countdown-label {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Celebration message */
+        .message {
+            font-size: 1.8rem;
+            max-width: 800px;
+            margin: 30px auto;
+            line-height: 1.6;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: fadeInOut 4s infinite alternate;
+        }
+
+        /* Special message for quick countdown */
+        .special-message {
+            font-size: 2.5rem;
+            color: #FF4500;
+            font-weight: bold;
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(255, 69, 0, 0.7);
+            animation: pulse 1s infinite alternate;
+        }
+
+        /* Fireworks container */
+        .fireworks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .fireworks.active {
+            opacity: 1;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: firework-explosion 2s forwards;
+        }
+
+        /* Confetti container */
+        .confetti-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .confetti-container.active {
+            opacity: 1;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            opacity: 0;
+            animation: confetti-fall 5s linear infinite;
+        }
+
+        /* Snowflakes */
+        .snowflakes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .snowflakes.active {
+            opacity: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: snow-fall linear infinite;
+        }
+
+        /* Status indicator */
+        .status-indicator {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid #FFD700;
+        }
+
+        .status-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #FF4500;
+            animation: blink 2s infinite;
+        }
+
+        .status-dot.active {
+            background: #7FFF00;
+            box-shadow: 0 0 10px #7FFF00;
+            animation: none;
+        }
+
+        .status-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Animation keyframes */
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 10px rgba(255, 215, 0, 0.7); }
+            100% { transform: scale(1.05); text-shadow: 0 0 20px rgba(255, 215, 0, 1), 0 0 30px rgba(255, 215, 0, 0.7); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes firework-explosion {
+            0% { transform: translate(var(--x), var(--y)); width: 5px; height: 5px; opacity: 1; }
+            100% { transform: translate(var(--x-end), var(--y-end)); width: 0; height: 0; opacity: 0; }
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(1000px) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes snow-fall {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(1000px) rotate(360deg); }
+        }
+
+        @keyframes countdown-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .start-title { font-size: 4rem; }
+            .title { font-size: 3.5rem; }
+            .year { font-size: 5rem; }
+            .countdown-number { font-size: 2.5rem; }
+            .countdown-item { min-width: 90px; padding: 15px; }
+            .message, .instruction { font-size: 1.4rem; }
+            .special-message { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .start-title { font-size: 3rem; }
+            .title { font-size: 2.5rem; }
+            .year { font-size: 3.5rem; }
+            .countdown { gap: 10px; }
+            .countdown-item { min-width: 70px; padding: 10px; }
+            .countdown-number { font-size: 2rem; }
+            .countdown-label { font-size: 0.9rem; }
+            .message, .instruction { font-size: 1.2rem; }
+            .special-message { font-size: 1.5rem; }
+            .key-hint { flex-direction: column; }
+        }
+
+        /* Control buttons */
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            gap: 15px;
+        }
+
+        .control-btn {
+            background: rgba(255, 215, 0, 0.8);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            color: #000;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 215, 0, 1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Volume control */
+        .volume-container {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-slider {
+            width: 100px;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FFD700;
+            cursor: pointer;
+        }
+
+        .volume-icon {
+            color: #FFD700;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Background video -->
+        <video id="background-video" autoplay muted loop>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-fireworks-over-a-city-at-night-4295-large.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <!-- Overlay -->
+        <div class="overlay"></div>
+        
+        <!-- Start screen (initially visible) -->
+        <div class="start-screen" id="start-screen">
+            <h1 class="start-title">New Year Countdown</h1>
+            <div class="instruction">
+                Press  <span class="space-key">here</span> to begin the countdown celebration!
+                <br><br>
+                <p id="typing"></p>
+                <script>
+                    const typingElement=document.getElementById("typing");
+                    const words=
+                "Get ready to welcome the New Year with joy and excitement. Whether you're counting down to the next year or celebrating a quick New Year moment, this experience is designed to bring happiness and fun. So, gear up and let's make this New Year unforgettable!"
+              .split(" ");
+            let i = 0;
+            
+            function typewords() {
+                if (i < words.length) {
+                    typingElement.innerHTML += words[i] + " ";
+                    i++;
+                    setTimeout(typewords, 100);
+                }
+            }
+            typewords();
+            </script>
+            </div>
+            
+            <div style="margin-top: 40px; font-size: 1.2rem; opacity: 0.8;">
+                Or click the button below to start
+            </div>
+            <button class="control-btn" id="start-button" style="margin-top: 15px;">
+                <i class="fas fa-play-circle"></i> Start Countdown
+            </button>
+        </div>
+        
+        <!-- Countdown screen (initially hidden) -->
+        <div class="countdown-screen" id="countdown-screen">
+            <h1 class="title">Happy New Year</h1>
+            <div class="year" id="year">2025</div>
+            
+            <!-- Countdown timer -->
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+            
+            <!-- Celebration message -->
+            <div class="message" id="message">
+                Get ready to celebrate! The countdown will begin shortly.
+            </div>
+            
+            <!-- Special message for quick countdown -->
+            <div class="special-message" id="special-message" style="display: none;">
+                Quick Countdown: New Year is here! Starting in 5...
+            </div>
+        </div>
+        
+        <!-- Fireworks -->
+        <div class="fireworks" id="fireworks"></div>
+        
+        <!-- Confetti -->
+        <div class="confetti-container" id="confetti-container"></div>
+        
+        <!-- Snowflakes -->
+        <div class="snowflakes" id="snowflakes"></div>
+        
+        <!-- Status indicator -->
+        <div class="status-indicator">
+            <div class="status-dot" id="status-dot"></div>
+            <div class="status-text" id="status-text">Waiting for activation</div>
+        </div>
+        
+        <!-- Volume control -->
+        <div class="volume-container">
+            <i class="fas fa-volume-up volume-icon"></i>
+            <input type="range" min="0" max="1" step="0.1" value="0.5" class="volume-slider" id="volume-slider">
+        </div>
+        
+        <!-- Control buttons -->
+        <div class="controls">
+            <button class="control-btn" id="toggle-video">
+                <i class="fas fa-video"></i> Toggle Video
+            </button>
+            <button class="control-btn" id="reset-button">
+                <i class="fas fa-redo"></i> Reset
+            </button>
+        </div>
+    </div>
+
+    <!-- Background audio -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-new-year-1995.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Countdown sound -->
+    <audio id="countdown-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Celebration sound -->
+    <audio id="celebration-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // DOM Elements
+        const startScreen = document.getElementById('start-screen');
+        const countdownScreen = document.getElementById('countdown-screen');
+        const yearElement = document.getElementById('year');
+        const daysElement = document.getElementById('days');
+        const hoursElement = document.getElementById('hours');
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        const messageElement = document.getElementById('message');
+        const specialMessageElement = document.getElementById('special-message');
+        const videoElement = document.getElementById('background-video');
+        const audioElement = document.getElementById('bg-music');
+        const countdownSound = document.getElementById('countdown-sound');
+        const celebrationSound = document.getElementById('celebration-sound');
+        const volumeSlider = document.getElementById('volume-slider');
+        const toggleVideoBtn = document.getElementById('toggle-video');
+        const resetButton = document.getElementById('reset-button');
+        const startButton = document.getElementById('start-button');
+        const statusDot = document.getElementById('status-dot');
+        const statusText = document.getElementById('status-text');
+        const fireworksContainer = document.getElementById('fireworks');
+        const confettiContainer = document.getElementById('confetti-container');
+        const snowflakesContainer = document.getElementById('snowflakes');
+        const countdownItems = document.querySelectorAll('.countdown-item');
+
+        // State variables
+        let countdownActive = false;
+        let countdownInterval;
+        let targetTime;
+        let isNewYearAlreadyPassed = false;
+        let quickCountdown = false;
+        const currentYear = new Date().getFullYear();
+        const nextYear = currentYear + 1;
+
+        // Set the year display
+        yearElement.textContent = nextYear;
+
+        // Check if New Year has already passed
+        function checkNewYearStatus() {
+            const now = new Date();
+            const newYearDate = new Date(`January 1, ${currentYear + 1} 00:00:00`);
+            
+            // If we're already past New Year's Day
+            if (now > newYearDate) {
+                isNewYearAlreadyPassed = true;
+                return true;
+            }
+            return false;
+        }
+
+        // Initialize
+        checkNewYearStatus();
+        updateStatus("Press SPACE to start", false);
+
+        // Event listeners
+        document.addEventListener('keydown', handleKeyPress);
+        startButton.addEventListener('click', startCountdown);
+        toggleVideoBtn.addEventListener('click', toggleVideo);
+        resetButton.addEventListener('click', resetCountdown);
+        volumeSlider.addEventListener('input', updateVolume);
+
+        // Handle key press
+        function handleKeyPress(event) {
+            // Only respond to spacebar if countdown is not active
+            if (event.code === 'Space' && !countdownActive) {
+                event.preventDefault(); // Prevent spacebar from scrolling
+                startCountdown();
+            }
+        }
+
+        // Start the countdown
+        function startCountdown() {
+            if (countdownActive) return;
+            
+            countdownActive = true;
+            updateStatus("Countdown Active", true);
+            
+            // Hide start screen, show countdown screen
+            startScreen.style.display = 'none';
+            countdownScreen.classList.add('active');
+            
+            // Activate effects
+            setTimeout(() => {
+                fireworksContainer.classList.add('active');
+                confettiContainer.classList.add('active');
+                snowflakesContainer.classList.add('active');
+            }, 500);
+            
+            // Determine target time based on whether New Year has passed
+            const now = new Date();
+            
+            if (isNewYearAlreadyPassed) {
+                // If New Year has already passed, start a 5-second countdown
+                quickCountdown = true;
+                targetTime = new Date(now.getTime() + 5000); // 5 seconds from now
+                specialMessageElement.style.display = 'block';
+                messageElement.style.display = 'none';
+                
+                // Update message
+                specialMessageElement.textContent = "New Year is already here! Quick celebration in...";
+                
+                // Start audio
+                audioElement.volume = volumeSlider.value;
+                audioElement.play().catch(e => console.log("Audio play failed:", e));
+            } else {
+                // Otherwise, count down to next New Year
+                quickCountdown = false;
+                targetTime = new Date(`January 1, ${nextYear} 00:00:00`);
+                specialMessageElement.style.display = 'none';
+                messageElement.style.display = 'block';
+                
+                // Update message
+                messageElement.textContent = `Counting down to New Year ${nextYear}! Get ready to celebrate!`;
+                
+                // Start audio with delay
+                setTimeout(() => {
+                    audioElement.volume = volumeSlider.value;
+                    audioElement.play().catch(e => console.log("Audio play failed:", e));
+                }, 1000);
+            }
+            
+            // Start the countdown timer
+            updateCountdownDisplay();
+            countdownInterval = setInterval(updateCountdownDisplay, 1000);
+            
+            // Add active animation to countdown items
+            countdownItems.forEach(item => {
+                item.classList.add('active');
+            });
+        }
+
+        // Update the countdown display
+        function updateCountdownDisplay() {
+            const now = new Date();
+            const diff = targetTime - now;
+            
+            // If countdown is finished
+            if (diff <= 0) {
+                finishCountdown();
+                return;
+            }
+            
+            // Calculate time units
+            let days, hours, minutes, seconds;
+            
+            if (quickCountdown) {
+                // For quick countdown (5 seconds), only show seconds
+                days = 0;
+                hours = 0;
+                minutes = 0;
+                seconds = Math.floor(diff / 1000);
+                
+                // Update special message
+                specialMessageElement.textContent = `New Year is already here! Quick celebration in ${seconds}...`;
+                
+                // Play countdown sound for the last 5 seconds
+                if (seconds <= 5) {
+                    countdownSound.volume = volumeSlider.value;
+                    countdownSound.currentTime = 0;
+                    countdownSound.play().catch(e => console.log("Countdown sound play failed:", e));
+                }
+            } else {
+                // For full countdown to New Year
+                days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                // Update message based on time remaining
+                if (days > 30) {
+                    messageElement.textContent = `${days} days until New Year ${nextYear}!`;
+                } else if (days > 0) {
+                    messageElement.textContent = `Only ${days} day${days > 1 ? 's' : ''} until New Year ${nextYear}!`;
+                } else if (hours > 0) {
+                    messageElement.textContent = `New Year ${nextYear} is just ${hours} hour${hours > 1 ? 's' : ''} away!`;
+                } else if (minutes > 5) {
+                    messageElement.textContent = `Get ready! New Year ${nextYear} in ${minutes} minutes!`;
+                } else {
+                    messageElement.textContent = `Almost there! New Year ${nextYear} in ${minutes}:${seconds.toString().padStart(2, '0')}!`;
+                    
+                    // Play countdown sound for the last 5 minutes
+                    if (minutes < 5) {
+                        countdownSound.volume = volumeSlider.value * 0.7;
+                        countdownSound.currentTime = 0;
+                        countdownSound.play().catch(e => console.log("Countdown sound play failed:", e));
+                    }
+                }
+            }
+            
+            // Update display
+            daysElement.textContent = days.toString().padStart(2, '0');
+            hoursElement.textContent = hours.toString().padStart(2, '0');
+            minutesElement.textContent = minutes.toString().padStart(2, '0');
+            secondsElement.textContent = seconds.toString().padStart(2, '0');
+            
+            // Add pulse animation to seconds on change
+            if (seconds % 2 === 0) {
+                secondsElement.style.animation = 'countdown-pulse 0.5s';
+                setTimeout(() => {
+                    secondsElement.style.animation = '';
+                }, 500);
+            }
+        }
+
+        // Finish the countdown with celebration
+        function finishCountdown() {
+            clearInterval(countdownInterval);
+            
+            // Update display for celebration
+            daysElement.textContent = '00';
+            hoursElement.textContent = '00';
+            minutesElement.textContent = '00';
+            secondsElement.textContent = '00';
+            
+            // Show celebration message
+            if (quickCountdown) {
+                specialMessageElement.textContent = "🎉 Happy New Year! 🎉 Let's celebrate!";
+                specialMessageElement.style.color = '#FFD700';
+                specialMessageElement.style.fontSize = '3.5rem';
+            } else {
+                messageElement.textContent = `🎉 Happy New Year ${nextYear}! 🎉 May it bring you joy, success, and happiness!`;
+                messageElement.style.color = '#FFD700';
+                messageElement.style.fontSize = '2.5rem';
+            }
+            
+            // Update status
+            updateStatus("Celebrating!", true);
+            
+            // Play celebration sound
+            celebrationSound.volume = volumeSlider.value;
+            celebrationSound.play().catch(e => console.log("Celebration sound play failed:", e));
+            
+            // Intensify effects
+            clearInterval(fireworksInterval);
+            clearInterval(confettiInterval);
+            clearInterval(snowflakesInterval);
+            
+            fireworksInterval = setInterval(createFirework, 50);
+            confettiInterval = setInterval(createConfetti, 30);
+            snowflakesInterval = setInterval(createSnowflake, 50);
+            
+            // Update year display with celebration animation
+            yearElement.style.animation = 'pulse 0.5s infinite alternate';
+            
+            // Add celebration class to countdown items
+            countdownItems.forEach(item => {
+                item.style.background = 'rgba(255, 215, 0, 0.3)';
+                item.style.borderColor = '#FF4500';
+                item.style.animation = 'bounce 0.5s infinite alternate';
+            });
+        }
+
+        // Update status indicator
+        function updateStatus(text, isActive) {
+            statusText.textContent = text;
+            if (isActive) {
+                statusDot.classList.add('active');
+            } else {
+                statusDot.classList.remove('active');
+            }
+        }
+
+        // Toggle video
+        function toggleVideo() {
+            if (videoElement.paused) {
+                videoElement.play();
+                toggleVideoBtn.innerHTML = '<i class="fas fa-video"></i> Toggle Video';
+            } else {
+                videoElement.pause();
+                toggleVideoBtn.innerHTML = '<i class="fas fa-video-slash"></i> Toggle Video';
+            }
+        }
+
+        // Reset countdown
+        function resetCountdown() {
+            clearInterval(countdownInterval);
+            clearInterval(fireworksInterval);
+            clearInterval(confettiInterval);
+            clearInterval(snowflakesInterval);
+            
+            countdownActive = false;
+            
+            // Reset displays
+            daysElement.textContent = '00';
+            hoursElement.textContent = '00';
+            minutesElement.textContent = '00';
+            secondsElement.textContent = '00';
+            
+            // Hide countdown screen, show start screen
+            countdownScreen.classList.remove('active');
+            startScreen.style.display = 'flex';
+            
+            // Reset effects
+            fireworksContainer.classList.remove('active');
+            confettiContainer.classList.remove('active');
+            snowflakesContainer.classList.remove('active');
+            
+            // Reset year display
+            yearElement.style.animation = '';
+            
+            // Reset countdown items
+            countdownItems.forEach(item => {
+                item.classList.remove('active');
+                item.style.background = '';
+                item.style.borderColor = '';
+                item.style.animation = '';
+            });
+            
+            // Reset messages
+            specialMessageElement.style.display = 'none';
+            specialMessageElement.style.color = '';
+            specialMessageElement.style.fontSize = '';
+            messageElement.style.display = 'block';
+            messageElement.style.color = '';
+            messageElement.style.fontSize = '';
+            messageElement.textContent = "Get ready to celebrate! The countdown will begin shortly.";
+            
+            // Update status
+            updateStatus("Waiting for activation", false);
+            
+            // Pause celebration sound if playing
+            celebrationSound.pause();
+            celebrationSound.currentTime = 0;
+            
+            // Check New Year status again (in case time has passed)
+            checkNewYearStatus();
+        }
+
+        // Update volume
+        function updateVolume() {
+            const volume = volumeSlider.value;
+            audioElement.volume = volume;
+            videoElement.volume = volume;
+            countdownSound.volume = volume * 0.7;
+            celebrationSound.volume = volume;
+        }
+
+        // Fireworks effect
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            
+            // Random position
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            
+            // Random color
+            const colors = ['#FFD700', '#FF4500', '#FF1493', '#00CED1', '#7FFF00', '#FF00FF'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Random end position
+            const xEnd = (Math.random() - 0.5) * 100;
+            const yEnd = (Math.random() - 0.5) * 100;
+            
+            firework.style.setProperty('--x', `${x}vw`);
+            firework.style.setProperty('--y', `${y}vh`);
+            firework.style.setProperty('--x-end', `${x + xEnd}vw`);
+            firework.style.setProperty('--y-end', `${y + yEnd}vh`);
+            firework.style.backgroundColor = color;
+            firework.style.boxShadow = `0 0 10px ${color}, 0 0 20px ${color}`;
+            
+            fireworksContainer.appendChild(firework);
+            
+            // Remove after animation
+            setTimeout(() => {
+                if (firework.parentNode) {
+                    firework.parentNode.removeChild(firework);
+                }
+            }, 2000);
+        }
+
+        // Confetti effect
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            
+            // Random position
+            const left = Math.random() * 100;
+            
+            // Random size
+            const size = Math.random() * 10 + 5;
+            
+            // Random color
+            const colors = ['#FFD700', '#FF4500', '#FF1493', '#00CED1', '#7FFF00', '#FF00FF', '#FFFFFF'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Random animation delay
+            const delay = Math.random() * 5;
+            
+            confetti.style.left = `${left}%`;
+            confetti.style.width = `${size}px`;
+            confetti.style.height = `${size}px`;
+            confetti.style.backgroundColor = color;
+            confetti.style.animationDelay = `${delay}s`;
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            
+            confettiContainer.appendChild(confetti);
+            
+            // Remove after animation
+            setTimeout(() => {
+                if (confetti.parentNode) {
+                    confetti.parentNode.removeChild(confetti);
+                }
+            }, 5000);
+        }
+
+        // Snowflakes effect
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            
+            // Random position
+            const left = Math.random() * 100;
+            
+            // Random size
+            const size = Math.random() * 5 + 2;
+            
+            // Random animation duration
+            const duration = Math.random() * 10 + 10;
+            
+            // Random animation delay
+            const delay = Math.random() * 5;
+            
+            snowflake.style.left = `${left}%`;
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+            snowflake.style.animationDuration = `${duration}s`;
+            snowflake.style.animationDelay = `${delay}s`;
+            
+            snowflakesContainer.appendChild(snowflake);
+            
+            // Remove after animation
+            setTimeout(() => {
+                if (snowflake.parentNode) {
+                    snowflake.parentNode.removeChild(snowflake);
+                }
+            }, duration * 1000);
+        }
+
+        // Initialize effects at lower intensity
+        let fireworksInterval = setInterval(createFirework, 2000);
+        let confettiInterval = setInterval(createConfetti, 1000);
+        let snowflakesInterval = setInterval(createSnowflake, 500);
+
+        // Try to play audio automatically (with user interaction)
+        document.addEventListener('click', function initAudio() {
+            audioElement.volume = volumeSlider.value;
+            document.removeEventListener('click', initAudio);
+        });
+
+        // Add some effects to start screen to make it engaging
+        setInterval(() => {
+            if (!countdownActive) {
+                createFirework();
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
